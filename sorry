@@ -1,0 +1,225 @@
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+
+const App = () => {
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    setIsVisible(true);
+  }, []);
+
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-pink-50 to-pink-100 flex items-center justify-center p-4 md:p-8">
+      <div className="max-w-4xl w-full bg-white rounded-xl shadow-lg overflow-hidden">
+        {/* Header with animated title */}
+        <motion.div 
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1 }}
+          className="bg-gradient-to-r from-pink-500 to-red-500 p-6 text-center"
+        >
+          <h1 className="text-3xl md:text-4xl font-bold text-white">To My Dearest</h1>
+        </motion.div>
+
+        {/* Content area */}
+        <div className="p-6 md:p-8">
+          {/* Animated blurred images */}
+          <div className="flex justify-center gap-6 md:gap-10 mb-8">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.8, filter: 'blur(10px)' }}
+              animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
+              transition={{ duration: 1.5, delay: 0.5 }}
+              className="relative"
+            >
+              <img 
+                src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/1c095aeb-bb79-4296-83f8-ebaa22ba29f2.png" 
+                alt="Hello Kitty character with soft pink bow and cheerful expression" 
+                className="w-24 h-24 md:w-32 md:h-32 rounded-full object-cover filter blur-sm hover:blur-none transition-all duration-700"
+              />
+            </motion.div>
+            
+            <motion.div
+              initial={{ opacity: 0, scale: 0.8, filter: 'blur(10px)' }}
+              animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
+              transition={{ duration: 1.5, delay: 0.8 }}
+              className="relative"
+            >
+              <img 
+                src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/be016958-fc2a-4d68-957d-0b2f6276e99e.png" 
+                alt="Batman superhero in dramatic pose against gothic city backdrop" 
+                className="w-24 h-24 md:w-32 md:h-32 rounded-full object-cover filter blur-sm hover:blur-none transition-all duration-700"
+              />
+            </motion.div>
+          </div>
+
+          {/* Love letter */}
+          <AnimatePresence>
+            {isVisible && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 1.5, delay: 1 }}
+                className="bg-pink-50 rounded-lg p-6 md:p-8 shadow-inner"
+              >
+                <motion.div
+                  initial={{ y: 20 }}
+                  animate={{ y: 0 }}
+                  transition={{ duration: 0.8, delay: 1.5 }}
+                >
+                  <h2 className="text-2xl md:text-3xl font-semibold text-pink-800 mb-4 text-center">My Heartfelt Apology</h2>
+                  
+                  <div className="space-y-4 text-gray-700 text-lg leading-relaxed">
+                    <p>My love,</p>
+                    
+                    <p>I'm writing this with a heavy heart, knowing that I've hurt you. There are no excuses for my actions, only the sincere regret that fills me completely.</p>
+                    
+                    <p>You are the most precious person in my life - my Hello Kitty bringing sweetness and joy to my world, and my Batman giving me strength and courage. Without you, my days lose their color and my nights their comfort.</p>
+                    
+                    <p>I messed up. I let my frustration/thoughtlessness/actions get the better of me, and I hurt the one person who means everything to me. Seeing you upset breaks my heart more than you can imagine.</p>
+                    
+                    <p>Please know that I am truly sorry from the depths of my soul. I promise to learn from this, to be better, to cherish you more deeply, and to never make you feel this way again.</p>
+                    
+                    <p>Your happiness is my happiness, your pain is my pain. I can't bear the distance between us right now. Please find it in your heart to forgive me.</p>
+                    
+                    <p>I love you more than words can express, more than Hello Kitty loves bows, more than Batman loves justice.</p>
+                    
+                    <p className="font-semibold mt-6">With all my love and hope,</p>
+                    <p>Your forever sorry boyfriend</p>
+                  </div>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          {/* Interactive Forgiveness Game */}
+          <motion.div 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1.5, delay: 2 }}
+            className="text-center mt-8 mb-8"
+          >
+            <h3 className="text-xl font-semibold text-pink-700 mb-4">Will You Forgive Me?</h3>
+            <div className="flex justify-center gap-4">
+              <motion.button
+                whileHover={{ scale: 1.1 }}
+                whileTap={{ scale: 0.9 }}
+                className="bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-full font-medium transition-colors"
+                onClick={() => alert("Thank you! You've made me the happiest person! ❤️")}
+              >
+                Yes, I Forgive You
+              </motion.button>
+              <motion.button
+                whileHover={{ scale: 1.1 }}
+                className="bg-red-500 hover:bg-red-600 text-white px-6 py-3 rounded-full font-medium transition-colors relative"
+                onMouseEnter={(e) => {
+                  const button = e.currentTarget;
+                  button.style.position = 'absolute';
+                  button.style.left = `${Math.random() * 200 - 100}px`;
+                  button.style.top = `${Math.random() * 100 - 50}px`;
+                }}
+              >
+                No
+              </motion.button>
+            </div>
+          </motion.div>
+
+          {/* Virtual Love Notes */}
+          <motion.div 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1.5, delay: 2.5 }}
+            className="bg-pink-100 rounded-lg p-6 mb-8"
+          >
+            <h3 className="text-xl font-semibold text-pink-800 mb-4 text-center">Love Notes for You</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <motion.div 
+                whileHover={{ scale: 1.02 }}
+                className="bg-white p-4 rounded-lg shadow-sm cursor-pointer text-center"
+                onClick={() => alert("You make my heart skip a beat every time I see you smile")}
+              >
+                <div className="text-3xl text-pink-500 mb-2">💌</div>
+                <p className="text-sm text-gray-700">Click to reveal a sweet message</p>
+              </motion.div>
+              <motion.div 
+                whileHover={{ scale: 1.02 }}
+                className="bg-white p-4 rounded-lg shadow-sm cursor-pointer text-center"
+                onClick={() => alert("I fall more in love with you every single day")}
+              >
+                <div className="text-3xl text-pink-500 mb-2">💖</div>
+                <p className="text-sm text-gray-700">Click to reveal a sweet message</p>
+              </motion.div>
+              <motion.div 
+                whileHover={{ scale: 1.02 }}
+                className="bg-white p-4 rounded-lg shadow-sm cursor-pointer text-center"
+                onClick={() => alert("Your laugh is my favorite sound in the whole world")}
+              >
+                <div className="text-3xl text-pink-500 mb-2">😊</div>
+                <p className="text-sm text-gray-700">Click to reveal a sweet message</p>
+              </motion.div>
+              <motion.div 
+                whileHover={{ scale: 1.02 }}
+                className="bg-white p-4 rounded-lg shadow-sm cursor-pointer text-center"
+                onClick={() => alert("I'm the luckiest person to have you in my life")}
+              >
+                <div className="text-3xl text-pink-500 mb-2">🎯</div>
+                <p className="text-sm text-gray-700">Click to reveal a sweet message</p>
+              </motion.div>
+            </div>
+          </motion.div>
+
+          {/* Promise Section */}
+          <motion.div 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1.5, delay: 3 }}
+            className="bg-gradient-to-r from-pink-400 to-red-400 text-white rounded-lg p-6 mb-8"
+          >
+            <h3 className="text-xl font-semibold mb-4 text-center">My Promises to You</h3>
+            <div className="space-y-3">
+              <div className="flex items-center">
+                <div className="bg-white text-pink-500 rounded-full p-1 mr-3">✓</div>
+                <span>I will always listen to you</span>
+              </div>
+              <div className="flex items-center">
+                <div className="bg-white text-pink-500 rounded-full p-1 mr-3">✓</div>
+                <span>I will be more thoughtful</span>
+              </div>
+              <div className="flex items-center">
+                <div className="bg-white text-pink-500 rounded-full p-1 mr-3">✓</div>
+                <span>I will cherish every moment</span>
+              </div>
+              <div className="flex items-center">
+                <div className="bg-white text-pink-500 rounded-full p-1 mr-3">✓</div>
+                <span>I will make you smile every day</span>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Footer with heart animation */}
+          <motion.div 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1.5, delay: 3.5 }}
+            className="text-center"
+          >
+            <motion.div
+              animate={{ 
+                scale: [1, 1.2, 1],
+              }}
+              transition={{ 
+                repeat: Infinity,
+                duration: 1.5
+              }}
+              className="text-red-500 text-4xl"
+            >
+              ❤️
+            </motion.div>
+            <p className="text-gray-600 mt-2">I'm waiting with hope in my heart</p>
+          </motion.div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default App;
